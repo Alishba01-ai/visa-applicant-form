@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applicant Information Form — Visa SignUp</title>
+<style>
+  :root{
+    --navy:#132A45;
+    --navy-2:#1D3A5F;
+    --sky:#3E7CB1;
+    --sky-light:#EAF2F8;
+    --gold:#B98B34;
+    --paper:#FBFAF7;
+    --ink:#1E2328;
+    --ink-soft:#5B636B;
+    --line:#D9DEE3;
+    --error:#B4472E;
+    font-family:'Source Sans Pro',-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans Pro',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.5;
+  }
+  .header{
+    background:var(--navy);
+    color:#fff;
+    padding:2.2rem 1.5rem 2.6rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .header::after{
+    content:"";
+    position:absolute;
+    right:-40px; top:-40px;
+    width:200px; height:200px;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:50%;
+  }
+  .header::before{
+    content:"";
+    position:absolute;
+    right:30px; top:60px;
+    width:120px; height:120px;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:50%;
+  }
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:0.6rem;
+  }
+  .header h1{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:1.85rem;
+    font-weight:400;
+    margin:0 0 0.4rem;
+    max-width:520px;
+  }
+  .header p{
+    margin:0;
+    color:#B9C6D4;
+    font-size:0.92rem;
+    max-width:480px;
+  }
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:0 1.5rem 3rem;
+  }
+  form{margin-top:-1.4rem;}
+  .section{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    margin-bottom:1.2rem;
+    box-shadow:0 1px 3px rgba(19,42,69,0.06);
+    overflow:hidden;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:0.7rem;
+    padding:1.1rem 1.4rem 0.9rem;
+    border-bottom:1px solid var(--line);
+  }
+  .section-num{
+    font-family:Georgia,serif;
+    font-size:1.5rem;
+    color:var(--sky);
+    font-weight:400;
+    min-width:1.6rem;
+  }
+  .section-head h2{
+    font-size:1.02rem;
+    font-weight:600;
+    margin:0;
+    color:var(--navy);
+  }
+  .section-body{padding:1.3rem 1.4rem 1.5rem;}
+  .row{display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;}
+  .row:last-child{margin-bottom:0;}
+  .field{flex:1 1 220px; display:flex; flex-direction:column;}
+  .field.full{flex-basis:100%;}
+  label{
+    font-size:0.82rem;
+    font-weight:600;
+    color:var(--navy-2);
+    margin-bottom:0.35rem;
+  }
+  label .req{color:var(--error); margin-left:2px;}
+  label .hint{font-weight:400; color:var(--ink-soft); font-size:0.78rem;}
+  input[type=text], input[type=tel], input[type=email], input[type=date], input[type=number], textarea{
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:0.6rem 0.7rem;
+    font-size:0.92rem;
+    font-family:inherit;
+    color:var(--ink);
+    background:#fff;
+  }
+  input:focus, textarea:focus{
+    outline:none;
+    border-color:var(--sky);
+    box-shadow:0 0 0 3px rgba(62,124,177,0.15);
+  }
+  textarea{resize:vertical; min-height:64px;}
+  .choice-group{display:flex; flex-wrap:wrap; gap:0.5rem 1.4rem;}
+  .choice{
+    display:flex; align-items:center; gap:0.45rem;
+    font-size:0.9rem; color:var(--ink);
+    cursor:pointer;
+  }
+  .choice input{width:16px; height:16px; accent-color:var(--sky); cursor:pointer;}
+  .rank-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.6rem;}
+  .rank-grid .col-label{
+    grid-column:1 / -1;
+    font-size:0.82rem; font-weight:600; color:var(--navy-2);
+    margin-bottom:-0.2rem;
+  }
+  .rank-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.6rem; margin-bottom:0.5rem;}
+  .rank-row input{width:100%;}
+  .consent{
+    display:flex; gap:0.6rem; align-items:flex-start;
+    font-size:0.85rem; color:var(--ink-soft);
+    background:var(--sky-light);
+    border-radius:5px; padding:0.9rem 1rem;
+    margin-bottom:1.2rem;
+  }
+  .consent input{margin-top:3px; width:16px; height:16px; accent-color:var(--sky); flex-shrink:0;}
+  button[type=submit]{
+    width:100%;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:0.95rem;
+    border-radius:5px;
+    font-size:0.98rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.15s;
+  }
+  button[type=submit]:hover{background:var(--navy-2);}
+  button[type=submit]:disabled{background:#9AA6AF; cursor:not-allowed;}
+  .footnote{
+    text-align:center;
+    font-size:0.76rem;
+    color:var(--ink-soft);
+    margin-top:1.2rem;
+  }
+  .status{
+    display:none;
+    text-align:center;
+    padding:1rem;
+    border-radius:6px;
+    font-size:0.9rem;
+    margin-top:1rem;
+  }
+  .status.ok{display:block; background:#E5F0E7; color:#2C6B3A;}
+  .status.err{display:block; background:#F7E7E3; color:var(--error);}
+  @media(max-width:480px){
+    .header h1{font-size:1.5rem;}
+    .rank-grid, .rank-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Visa SignUp (Pvt.) Ltd.</div>
+  <h1>Applicant information form</h1>
+  <p>Tell us a bit about yourself and what you're hoping to do. Fields marked * are required.</p>
+</div>
+
+<div class="wrap">
+  <form id="applicantForm">
+
+    <div class="section">
+      <div class="section-head"><span class="section-num">1</span><h2>Personal information</h2></div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field"><label>Full name<span class="req">*</span></label><input type="text" name="Full Name" required></div>
+          <div class="field"><label>Father's / husband's name<span class="req">*</span></label><input type="text" name="Father/Husband Name" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>CNIC / passport no.</label><input type="text" name="CNIC/Passport No"></div>
+          <div class="field"><label>Date of birth</label><input type="date" name="Date of Birth"></div>
+          <div class="field">
+            <label>Gender</label>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="Gender" value="Male"> Male</label>
+              <label class="choice"><input type="radio" name="Gender" value="Female"> Female</label>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Contact number<span class="req">*</span></label><input type="tel" name="Contact Number" required></div>
+          <div class="field"><label>WhatsApp number <span class="hint">(if different)</span></label><input type="tel" name="WhatsApp Number"></div>
+          <div class="field"><label>Email address</label><input type="email" name="Email"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>City<span class="req">*</span></label><input type="text" name="City" required></div>
+          <div class="field"><label>Province</label><input type="text" name="Province"></div>
+        </div>
+        <div class="row">
+          <div class="field full"><label>Residential address</label><textarea name="Residential Address"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-num">2</span><h2>Application details</h2></div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field full">
+            <label>Purpose of visit<span class="req">*</span></label>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="Purpose of Visit" value="Visit" required> Visit</label>
+              <label class="choice"><input type="radio" name="Purpose of Visit" value="Study"> Study</label>
+              <label class="choice"><input type="radio" name="Purpose of Visit" value="Immigration"> Immigration</label>
+              <label class="choice"><input type="radio" name="Purpose of Visit" value="Other"> Other</label>
+            </div>
+            <input type="text" name="Purpose Other Detail" placeholder="If other, please specify" style="margin-top:0.5rem;">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field full">
+            <label>Applicant status<span class="req">*</span></label>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="Applicant Status" value="Self (Applicant)" required> Self (applicant)</label>
+              <label class="choice"><input type="radio" name="Applicant Status" value="Applying for Someone Else"> Applying for someone else</label>
+              <label class="choice"><input type="radio" name="Applicant Status" value="Visitor's Representative"> Visitor's representative</label>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field full"><label>If applying for someone else — relationship with applicant</label><input type="text" name="Relationship with Applicant"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-num">3</span><h2>Educational background</h2></div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field"><label>Last degree / qualification<span class="req">*</span></label><input type="text" name="Last Degree" required></div>
+          <div class="field"><label>Standard / level</label><input type="text" name="Standard/Level"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Year of completion</label><input type="text" name="Year of Completion"></div>
+          <div class="field"><label>CGPA / percentage</label><input type="text" name="CGPA/Percentage"></div>
+          <div class="field"><label>Study gap <span class="hint">(if any — reason)</span></label><input type="text" name="Study Gap Reason"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-num">4</span><h2>Study / immigration preferences</h2></div>
+      <div class="section-body">
+        <div class="rank-grid" style="margin-bottom:1rem;">
+          <div class="col-label">Country of interest*</div>
+          <div class="col-label">Preferred province / city</div>
+          <div class="col-label">University of interest*</div>
+        </div>
+        <div class="rank-row">
+          <input type="text" name="Country Choice 1" placeholder="1)" required>
+          <input type="text" name="Province Choice 1" placeholder="1)">
+          <input type="text" name="University Choice 1" placeholder="1)" required>
+        </div>
+        <div class="rank-row">
+          <input type="text" name="Country Choice 2" placeholder="2)">
+          <input type="text" name="Province Choice 2" placeholder="2)">
+          <input type="text" name="University Choice 2" placeholder="2)">
+        </div>
+        <div class="rank-row">
+          <input type="text" name="Country Choice 3" placeholder="3)">
+          <input type="text" name="Province Choice 3" placeholder="3)">
+          <input type="text" name="University Choice 3" placeholder="3)">
+        </div>
+        <div class="row">
+          <div class="field"><label>Required program / course</label><input type="text" name="Required Program"></div>
+          <div class="field"><label>Relevant work experience <span class="hint">(if any)</span></label><input type="text" name="Work Experience"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-num">5</span><h2>Financial information</h2></div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field full">
+            <label>Bank statement holder</label>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="Bank Statement Holder" value="Self"> Self</label>
+              <label class="choice"><input type="radio" name="Bank Statement Holder" value="Sponsored"> Sponsored</label>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field full"><label>If sponsored — sponsor's name and relationship with applicant</label><input type="text" name="Sponsor Name/Relationship"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><span class="section-num">6</span><h2>Additional information</h2></div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field full">
+            <label>How did you find us?</label>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="How Found Us" value="Social Media"> Social media</label>
+              <label class="choice"><input type="radio" name="How Found Us" value="Google Search"> Google search</label>
+              <label class="choice"><input type="radio" name="How Found Us" value="Friend/Family Referral"> Friend / family referral</label>
+              <label class="choice"><input type="radio" name="How Found Us" value="Walk-in"> Walk-in</label>
+              <label class="choice"><input type="radio" name="How Found Us" value="Other"> Other</label>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field full"><label>Visitor's / representative name <span class="hint">(only for referral or walk-in)</span></label><input type="text" name="Visitor/Representative Name"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="consent">
+      <input type="checkbox" required id="consentBox">
+      <label for="consentBox" style="margin:0; font-weight:400;">I confirm the information provided above is accurate to the best of my knowledge, and I consent to Visa SignUp (Pvt.) Ltd. using it for consultancy processing.</label>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit application</button>
+    <div class="status ok" id="statusOk">Thanks — your information has been submitted. Our team will be in touch shortly.</div>
+    <div class="status err" id="statusErr">Something went wrong sending this. Please try again, or contact us directly.</div>
+    <p class="footnote">This form is confidential and intended solely for visa consultancy processing.</p>
+  </form>
+</div>
+
+<script>
+const form = document.getElementById('applicantForm');
+const btn = document.getElementById('submitBtn');
+const okBox = document.getElementById('statusOk');
+const errBox = document.getElementById('statusErr');
+
+// Paste your Google Apps Script Web app URL here (see deployment notes)
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz5kpuDWPS-9ZgyBqZcH5snofya1kQkl5arN4O4K3FTeCFOXYXlFcm5mAFu7FRz3fg/exec';
+
+form.addEventListener('submit', async function(e){
+  e.preventDefault();
+  okBox.style.display = 'none';
+  errBox.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  const data = new FormData(form);
+  const params = new URLSearchParams();
+  for (const [key, value] of data.entries()){
+    params.append(key, value);
+  }
+
+  try{
+    await fetch(SHEET_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params.toString()
+    });
+    okBox.style.display = 'block';
+    form.reset();
+  } catch(err){
+    errBox.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Submit application';
+  }
+});
+</script>
+
+</body>
+</html>
